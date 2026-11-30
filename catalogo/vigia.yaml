@@ -2,8 +2,10 @@
 formato: vigia/1
 consolidados:
   BOE-A-2006-7899: 2024-06-08|vigente
+  BOE-A-2009-20651: 2023-07-22|vigente
+  BOE-A-2022-4975: 2022-03-30|vigente
   BOE-A-2022-5139: 2024-06-08|vigente
-  BOE-A-2023-16889: 2025-05-06|vigente
+  BOE-A-2023-16889: 2026-11-27|vigente
 boe:
   BOE-A-2026-21167:
     titulo: Orden EFD/1073/2026, de 5 de octubre, por la que se actualizan determinados estándares de competencias profesionales de las familias profesionales Agraria; Artes Gráficas; Artes y Artesanías; Energía y Agua; Edificación y Obra Civil; Fabricación Mecánica; Industrias Alimentarias; Madera, Mueble y Corcho; Química; Textil, Confección y Piel; y Vidrio y Cerámica recogidos en el Catálogo Nacional de Estándares de Competencias Profesionales.
@@ -14,6 +16,33 @@ boe:
   BOE-A-2026-21452:
     titulo: Real Decreto 829/2026, de 14 de octubre, por el que se regula la concesión directa de diversas subvenciones en el ámbito del Ministerio de Educación, Formación Profesional y Deportes.
     fecha: '2026-10-15'
+  BOE-A-2026-24612:
+    titulo: Real Decreto 1008/2026, de 19 de noviembre, por el que se establece el título de Técnico de Artes Plásticas y Diseño en Alfarería, perteneciente a la familia profesional artística de Cerámica artística, y se fijan sus enseñanzas mínimas.
+    fecha: '2026-11-24'
+  BOE-A-2026-24613:
+    titulo: Real Decreto 1009/2026, de 19 de noviembre, por el que se establece el título de Técnico Superior de Artes Plásticas y Diseño en Encuadernación artística, perteneciente a la familia profesional artística de Artes del libro, y se fijan sus enseñanzas mínimas.
+    fecha: '2026-11-24'
+  BOE-A-2026-24614:
+    titulo: Real Decreto 1010/2026, de 19 de noviembre, por el que se establece el título de Técnico Superior de Artes Plásticas y Diseño en Grabado y técnicas de estampación, perteneciente a la familia profesional artística de Artes del libro, y se fijan sus enseñanzas mínimas.
+    fecha: '2026-11-24'
+  BOE-A-2026-24615:
+    titulo: Real Decreto 1011/2026, de 19 de noviembre, por el que se establece el título de Técnico Superior de Artes Plásticas y Diseño en Ilustración, perteneciente a la familia profesional artística de Comunicación gráfica, interactiva y audiovisual, y se fijan sus enseñanzas mínimas.
+    fecha: '2026-11-24'
+  BOE-A-2026-24916:
+    titulo: Real Decreto 1047/2026, de 26 de noviembre, de garantía de calidad de los centros privados del Sistema de Formación Profesional integrados en el sistema educativo, y por el que se regulan los centros asociados, los centros de segunda oportunidad en el Sistema de Formación Profesional, la Red Estatal de Centros de Excelencia de Formación Profesional, y se modifican el Real Decreto 1558/2005, de 23 de diciembre, por el que se regulan los requisitos básicos de los Centros integrados de formación profesional, el Real Decreto 229/2008, de 15 de febrero, por el que se regulan los Centros de Referencia Nacional en el ámbito de la formación profesional, y el Real Decreto 659/2023, de 18 de julio, por el que se desarrolla la ordenación del Sistema de Formación Profesional.
+    fecha: '2026-11-27'
+  BOE-A-2026-24917:
+    titulo: Real Decreto 1048/2026, de 26 de noviembre, por el que se califica como Centro de Referencia Nacional de Industrias Extractivas de Materiales Críticos a la Escuela Laboral del Bierzo de la Fundación Santa Bárbara, perteneciente a la Comunidad de Castilla y León, en el área profesional de Industrias Extractivas de Materiales Críticos, de la familia profesional de Industrias Extractivas, en el ámbito de la formación profesional.
+    fecha: '2026-11-27'
+  BOE-A-2026-24918:
+    titulo: Real Decreto 1049/2026, de 26 de noviembre, por el que se califica como Centro de Referencia Nacional de Confección en Textil y Piel al Centro Integrado de Formación Profesional Paseo das Pontes, perteneciente a la Xunta de Galicia, en el área profesional de Confección en Textil y Piel, de la familia profesional de Textil, Confección y Piel, en el ámbito de la formación profesional.
+    fecha: '2026-11-27'
+  BOE-A-2026-24920:
+    titulo: Real Decreto 1051/2026, de 26 de noviembre, por el que se modifican diversos reales decretos que establecen las especialidades de los cuerpos docentes a los que se refiere la Ley Orgánica 2/2006, de 3 de mayo, de Educación, en relación con las lenguas no oficiales que gocen de protección legal en las comunidades autónomas.
+    fecha: '2026-11-27'
+  BOE-A-2026-24921:
+    titulo: Real Decreto 1052/2026, de 26 de noviembre, por el que se modifican el Real Decreto 132/2010, de 12 de febrero, por el que se establecen los requisitos mínimos de los centros que impartan las enseñanzas del segundo ciclo de la educación infantil, la educación primaria y la educación secundaria, y el Real Decreto 659/2023, de 18 de julio, por el que se desarrolla la ordenación del Sistema de Formación Profesional.
+    fecha: '2026-11-27'
 ceice:
 - DECRETO 114/2025
 - DECRETO 117/2025
