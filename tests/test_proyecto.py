@@ -91,7 +91,7 @@ def test_instalador_de_windows_con_appid_propio_y_nombre_visible():
 
 
 def leer_partes_de_salida(ruta: str) -> str:
-    otra = RAIZ.parents[1] / "PARTES DE SALIDA (python)" / "PARTES DE SALIDA - CÓDIGO FUENTE" / ruta
+    otra = RAIZ.parents[1] / "01 ARCHIVADOS (EN FUNCIONAMIENTO)" / "PARTES DE SALIDA (python)" / "PARTES DE SALIDA - CÓDIGO FUENTE" / ruta
     return otra.read_text(encoding="utf-8") if otra.exists() else ""
 
 
