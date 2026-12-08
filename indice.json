@@ -2,14 +2,14 @@
  "datos": {
   "formato": "catalogo-indice/1",
   "formato_catalogo": "catalogo/4",
-  "version": "2026.11.07",
-  "fecha": "2026-11-07",
-  "publicado": "2026-11-07T14:10:17+00:00",
-  "archivo": "catalogo-2026.11.07.json.gz",
-  "sha256": "522644623d5f7a96a70bf48848c16a9619cc2883145294286b9996bf4a0ec050",
-  "tamano": 313172,
-  "novedades": "### Otros cambios\n\n- Fechas del curso 2026-2027: cambian",
-  "anterior": "2026.10.22",
+  "version": "2026.12.07",
+  "fecha": "2026-12-07",
+  "publicado": "2026-12-08T16:44:51+00:00",
+  "archivo": "catalogo-2026.12.07.json.gz",
+  "sha256": "c6d9ceb167ba61743813fde800da872b1688507c2ff483b988299cd2106aaa1f",
+  "tamano": 313183,
+  "novedades": "### Normativa\n\n- Texto publicado distinto (huella nueva): [Ley Orgánica 2/2006, de 3 de mayo, de Educación](https://www.boe.es/buscar/doc.php?id=BOE-A-2006-7899)\n- Texto publicado distinto (huella nueva): [Ley Orgánica 3/2022, de 31 de marzo, de ordenación e integración de la Formación Profesional](https://www.boe.es/buscar/doc.php?id=BOE-A-2022-5139)\n- Texto publicado distinto (huella nueva): [Real Decreto 659/2023, de 18 de julio, por el que se desarrolla la ordenación del Sistema de Formación Profesional](https://www.boe.es/buscar/doc.php?id=BOE-A-2023-16889)",
+  "anterior": "2026.11.07",
   "versiones": {
    "2026.10.17": {
     "archivo": "catalogo-2026.10.17.json.gz",
@@ -55,9 +55,14 @@
     "archivo": "catalogo-2026.10.22.json.gz",
     "sha256": "6bf64d4475f234793d6fd09c19ea41579ad61e5ab6ed38669a610b8472079ade",
     "fecha": "2026-10-22"
+   },
+   "2026.11.07": {
+    "archivo": "catalogo-2026.11.07.json.gz",
+    "sha256": "522644623d5f7a96a70bf48848c16a9619cc2883145294286b9996bf4a0ec050",
+    "fecha": "2026-11-07"
    }
   }
  },
  "clave": "B9CFC5AE",
- "firma": "1MJSAjp6RDVZt2KYpeo8c116Hh/YAhtYWUZz3iJphzHlJxMX9+Cto/hM/f9hvdE4MSuLrTmR/I/itFE+EtV9Bg=="
+ "firma": "LoMk3XVnH9wwC0Uy/5uupJQmkN7GVzzLcCazCeuJfQWxof1zqI2QFfYcQEfAnAIF94zeCMaVYSzzjZxi61c2Ag=="
 }
