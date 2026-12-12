@@ -70,6 +70,15 @@ def papelera(monkeypatch, tmp_path_factory):
     monkeypatch.setattr("programaciones.ui.gestion.papelera", mover)
     return movidos
 
+
+@pytest.fixture(autouse=True)
+def documentos(monkeypatch, tmp_path_factory):
+    """La carpeta Documentos del sistema, simulada: lo que la app exporta sin preguntar («Documentos/Programaciones
+    <curso>», ADR-021) va a una carpeta temporal y nunca a la del equipo."""
+    carpeta = tmp_path_factory.mktemp("documentos")
+    monkeypatch.setattr("programaciones.ui.gestion.documentos", lambda: carpeta)
+    return carpeta
+
 # Curso escolar ficticio (fechas inventadas con la forma de las reales)
 CURSO = {
     "evaluaciones": {"inicial": "2030-09-30", "primera": "2030-11-22", "segunda": "2031-02-28", "tercera": "2031-05-30",
