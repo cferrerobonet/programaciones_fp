@@ -186,6 +186,23 @@ def test_titulo_dogv_con_y_sin_codigo_de_insercion():
         "DECRETO 1/2026, de 2 de enero, del Consell, ficticio."
 
 
+def test_titulo_de_un_pdf_bilingue_del_dogv():
+    portada = ("DECRET 1/2018, de prova. [2018/1] DECRETO 1/2018, de 2 de enero, del Consell, ficticio. [2018/1] Índex "
+               "Preàmbul Índice La norma.")
+    assert catalogo.titulo_insercion(portada) == "DECRETO 1/2018, de 2 de enero, del Consell, ficticio."
+    with pytest.raises(SystemExit):
+        catalogo.titulo_insercion("DECRET 1/2018, de prova. [2018/1]")
+
+
+def test_comprobar_detecta_una_vigilada_que_ya_se_publica(tmp_path):
+    raiz = catalogo_ficticio(tmp_path)
+    publicada = catalogo.leer_yaml(raiz / "normativa.yaml")["normas"][0]["id"]
+    norma = {"id": publicada, "ambito": "estatal", "titulo": {"es": "Ley ficticia."}, "fecha": "2000-01-01", "diario": "BOE",
+             "enlace": "https://example.com/y", "huella": "sha256:" + "0" * 64, "consultado": "2026-12-15"}
+    escribir_yaml(raiz / "vigiladas.yaml", {"formato": "vigiladas/1", "normas": [norma]})
+    assert any("ya está en el catálogo publicado" in e for e in comprobar(raiz, siglas={"ZZ"}))
+
+
 def test_correcciones_de_erratas_guardan_literal_y_corregido():
     modulos = {"0991": {"ra": _ra()}}
     aplicar_correcciones(modulos, {("0991", 1, "b"): ("hecho 1", "hecho uno", "Errata ficticia de prueba"),

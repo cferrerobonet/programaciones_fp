@@ -1,0 +1,48 @@
+# Generado por scripts/catalogo.py construir: no se edita a mano.
+formato: vigiladas/1
+normas:
+- id: BOE-A-1995-24292
+  ambito: estatal
+  titulo:
+    es: Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales.
+  fecha: '1995-11-10'
+  diario: BOE
+  enlace: https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292
+  huella: sha256:81c4a100bea64d3bc20e1ddf9695952326daf546587fff846d50aae54e786ae0
+  consultado: '2026-12-15'
+- id: DOGV-C-2018-7822
+  ambito: autonomico
+  titulo:
+    es: DECRETO 104/2018, de 27 de julio, del Consell, por el que se desarrollan los principios de equidad y de inclusión en el sistema educativo valenciano.
+  fecha: '2018-08-07'
+  diario: DOGV
+  enlace: https://dogv.gva.es/datos/2018/08/07/pdf/2018_7822.pdf
+  huella: sha256:d7401f05acd350385760a7b591f10055ba996aa705d01b5ccf9dc1237bc894bb
+  consultado: '2026-12-15'
+- id: DOGV-C-2021-6157
+  ambito: autonomico
+  titulo:
+    es: DECRETO 72/2021, de 21 de mayo, del Consell, de organización de la orientación educativa y profesional en el sistema educativo valenciano.
+  fecha: '2021-06-03'
+  diario: DOGV
+  enlace: https://dogv.gva.es/datos/2021/06/03/pdf/2021_6157.pdf
+  huella: sha256:1072d48763570c1a3c61146e34f2d0b8f21f9b19834c899e675cb4fdb5b1f8bb
+  consultado: '2026-12-15'
+- id: DOGV-C-2021-13042
+  ambito: autonomico
+  titulo:
+    es: RESOLUCIÓN de 23 de diciembre de 2021, de la directora general de Inclusión Educativa, por la cual se dictan instrucciones para la detección y la identificación de las necesidades específicas de apoyo educativo y las necesidades de compensación de desigualdades.
+  fecha: '2021-12-29'
+  diario: DOGV
+  enlace: https://dogv.gva.es/datos/2021/12/29/pdf/2021_13042.pdf
+  huella: sha256:b0fedf0a67b1b724d5fb0f23b6f2ca0ae51873a017e1074aa97a7f7c6821f944
+  consultado: '2026-12-15'
+- id: DOGV-C-2023-5709
+  ambito: autonomico
+  titulo:
+    es: ORDEN 10/2023, de 22 de mayo, de la Conselleria de Educación, Cultura y Deporte, por la que se regulan y se concretan determinados aspectos de la organización y el funcionamiento de la orientación educativa y profesional en el sistema educativo valenciano.
+  fecha: '2023-05-30'
+  diario: DOGV
+  enlace: https://dogv.gva.es/datos/2023/05/30/pdf/2023_5709.pdf
+  huella: sha256:c6e5107c94dc359f14f0a18696557296344b07e4dd5535a8549f449aae1c8df9
+  consultado: '2026-12-15'

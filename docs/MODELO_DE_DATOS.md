@@ -24,6 +24,7 @@ catalogo/
 ├── modulos/<id>.yaml           RA y criterios de cada módulo
 ├── cursos/2026-2027.yaml       fechas y periodos del curso escolar (CarlosFB, ADR-023)
 ├── version.yaml                versión AAAA.MM.DD[.n], fecha y huella del contenido (ADR-027)
+├── vigiladas.yaml              normas que solo cita el PCCF (ADR-054; no va en la app ni en el paquete publicado)
 └── vigia.yaml                  lo que el vigía ya ha visto (no va en la app ni en el paquete publicado)
 ```
 
@@ -76,9 +77,13 @@ Los códigos van siempre entre comillas en el YAML («'0518'»): con un lector Y
 
 `[{id, ambito: estatal|autonomico, titulo, fecha, diario: BOE|DOGV, enlace, aplica: todos|GB|GM|GS|citada|[siglas], curso_escolar?, pendiente?}, …]`, por fecha creciente, como la lista del documento. Incluye el real decreto de cada título, las normas que lo modifican y sus correcciones de errores.
 
+### `vigiladas.yaml`
+
+`{formato: vigiladas/1, normas: [{id, ambito, titulo, fecha, diario, enlace, huella, consultado}, …]}`, por fecha creciente (esquema `catalogo_vigiladas.schema.json`). Normas que cita el PCCF y no las programaciones (ADR-054). La leen el vigía y el PCCF en desarrollo, no la app. Ninguna puede estar a la vez en `normativa.yaml` o en `fuentes.yaml`: `comprobar` falla.
+
 ### `version.yaml`
 
-`{formato: catalogo/1, version: 'AAAA.MM.DD[.n]', fecha, huella: sha256:…}` (esquema `catalogo_version.schema.json`). La huella es la de todos los archivos del catálogo salvo este y `vigia.yaml`; la escriben `construir` y `catalogo.py version`, y `comprobar` falla si no casa. Es la versión que guarda cada programación en `catalogo` (ADR-027).
+`{formato: catalogo/1, version: 'AAAA.MM.DD[.n]', fecha, huella: sha256:…}` (esquema `catalogo_version.schema.json`). La huella es la de todos los archivos del catálogo salvo este, `vigia.yaml` y `vigiladas.yaml`; la escriben `construir` y `catalogo.py version`, y `comprobar` falla si no casa. Es la versión que guarda cada programación en `catalogo` (ADR-027).
 
 ### `cursos/AAAA-AAAA.yaml`
 

@@ -17,6 +17,7 @@ on:
     paths:
       - "catalogo/**"
       - "!catalogo/vigia.yaml"
+      - "!catalogo/vigiladas.yaml"   # normas que solo cita el PCCF: no van en el paquete (ADR-054)
   workflow_dispatch:
 
 permissions:

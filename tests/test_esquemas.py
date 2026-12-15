@@ -9,7 +9,7 @@ import catalogo
 from programaciones.catalogo import Catalogo
 
 NOMBRES = ["catalogo_ciclo", "catalogo_modulo", "catalogo_normativa", "catalogo_fuentes", "catalogo_curso",
-           "catalogo_version"]
+           "catalogo_version", "catalogo_vigiladas"]
 HUELLA = "sha256:" + "0" * 64
 
 MODULO = {

@@ -17,7 +17,7 @@ from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption,
 import catalogo as receta
 from programaciones import catalogo_remoto as cr
 from programaciones import firma
-from programaciones.catalogo import Catalogo
+from programaciones.catalogo import Catalogo, diferencias_catalogo
 
 
 def _clave():
@@ -163,6 +163,21 @@ def test_publicar_sin_clave_o_con_otra_clave_para(tmp_path, clave, monkeypatch):
         receta.publicar(tmp_path / "rama", origen, clave="")
     with pytest.raises(SystemExit, match="no corresponde"):
         receta.publicar(tmp_path / "rama", origen, clave=_clave()[0])
+
+
+def test_las_normas_que_solo_cita_el_pccf_no_se_publican_ni_se_ven(tmp_path):
+    """ADR-054: `vigiladas.yaml` no entra en el paquete, no sube la versión y no sale en la normativa de ningún ciclo, en
+    las fuentes ni en «Cambios en el currículo»."""
+    con, sin = copia_del_catalogo(tmp_path / "con"), copia_del_catalogo(tmp_path / "sin")
+    ids = {n["id"] for n in receta.leer_yaml(con / "vigiladas.yaml")["normas"]}
+    assert {"BOE-A-1995-24292", "DOGV-C-2018-7822", "DOGV-C-2021-6157", "DOGV-C-2021-13042", "DOGV-C-2023-5709"} <= ids
+    (sin / "vigiladas.yaml").unlink()
+    assert "vigiladas.yaml" not in cr.archivos(con)
+    assert cr.empaquetar(con) == cr.empaquetar(sin), "el paquete es el mismo byte a byte"
+    assert receta.actualizar_version(con, "2031-01-01") == Catalogo(sin).version, "la versión no sube"
+    a, b = Catalogo(sin), Catalogo(con)
+    assert diferencias_catalogo(a, b).vacias and diferencias_catalogo(b, a).vacias
+    assert not ids & set(b.normas) and not any(i in t for t in cr.archivos(con).values() for i in ids)
 
 
 def test_el_paquete_sale_igual_cada_vez(tmp_path):

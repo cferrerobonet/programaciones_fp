@@ -56,6 +56,7 @@ flowchart LR
   - Texto consolidado de las normas generales que lo tienen (LOE, LO 3/2022, RD 659/2023): «Última actualización» de su página `act.php` y su vigencia.
   - Sumarios del BOE de los últimos 8 días: disposiciones que citan un real decreto del catálogo o disposiciones generales de FP del Ministerio (sin subvenciones, ayudas, becas ni convocatorias).
   - La página de normativa de FP de la Conselleria (así se encontró el Decreto 95/2026): citas de decretos, órdenes y resoluciones.
+  - Las normas que solo cita el PCCF (`catalogo/vigiladas.yaml`, ADR-054): la huella de su documento y, en la Ley 31/1995, su texto consolidado. Lo que cambie va a «Revisar a mano». **Las cuatro del DOGV se vigilan solo por la huella del PDF, que no avisa de una derogación:** la norma que las derogue es otro documento y hay que mirarlo a mano.
   - Lo ya visto queda en `catalogo/vigia.yaml` (no va en el paquete de la app).
 - **Nada se publica solo** (ADR-028): toda PR del vigía la revisa y la fusiona CarlosFB, también la que solo cambia el texto de RA o criterios con todo en verde. «Revisar a mano» señala lo que pide más cuidado: PDF del DOGV (R2), horas, RA o criterios nuevos o quitados, normas nuevas, referencias posteriores, textos consolidados, sumarios, Conselleria y lo que no se ha sabido leer. **No inventa RA ni horas:** si no puede leer una fuente, el catálogo se queda como estaba.
 - **La PR lleva:** la norma o el documento que cambia, con su enlace y la huella vieja y nueva; las diferencias legibles por módulo («RA3 de 0517: criterio b) cambia»), que son también el texto que verá el profesor; la lista «Revisar a mano»; y los archivos tocados. Los mismos cambios no abren otra PR.
@@ -66,7 +67,7 @@ flowchart LR
 ## 3. Publicación y firma (`catalogo.yml`, ADR-027)
 
 - **Versión:** `catalogo/version.yaml` (`AAAA.MM.DD[.n]`, fecha y huella del contenido). `construir` y `catalogo.py version` la suben solos cuando cambia algo; `comprobar` falla si el contenido cambia sin versión nueva.
-- **Al fusionar en `main`** un cambio de `catalogo/` (o a mano), `catalogo.yml` comprueba, empaqueta (`catalogo-<versión>.json.gz`), firma `indice.json` con la clave privada Ed25519, lo verifica con la pública que lleva la app y lo sube a la rama `catalogo-publicado`. Si esa versión ya está publicada igual, no hace nada.
+- **Al fusionar en `main`** un cambio de `catalogo/` que no sea solo de `vigia.yaml` o `vigiladas.yaml` (o a mano), `catalogo.yml` comprueba, empaqueta (`catalogo-<versión>.json.gz`), firma `indice.json` con la clave privada Ed25519, lo verifica con la pública que lleva la app y lo sube a la rama `catalogo-publicado`. Si esa versión ya está publicada igual, no hace nada.
 - **`indice.json`:** `datos` (versión, fecha, archivo, sha256, tamaño, formato del catálogo, novedades en Markdown, versión anterior y las anteriores que se conservan), `clave` (identificador de la clave) y `firma`.
 - **Clave privada:** solo en el secreto `CATALOGO_CLAVE` del repositorio. La pública va dentro de la app (`recursos/clave_catalogo.txt`).
 - **La app** solo acepta un catálogo con la firma válida, de su clave, de un formato que entiende y de versión mayor que la que tiene. Si algo falla, sigue con el anterior y lo apunta en el registro (y en Ajustes → Catálogo).
@@ -80,6 +81,7 @@ $PY scripts/catalogo.py construir todo        # o una sigla: SEA, STI, ARI, IEA,
 $PY scripts/catalogo.py construir SEA --sin-red   # solo con los documentos ya descargados
 $PY scripts/catalogo.py comprobar [--red]     # esquemas, horas, RA, fuentes y huellas; --red: enlaces vivos
 $PY scripts/catalogo.py comparar <programación.docx>…   # RA y criterios del apartado 11 frente al catálogo
+$PY scripts/catalogo.py vigiladas             # solo las normas que cita el PCCF (construir también las rehace)
 $PY scripts/catalogo.py version               # versión nueva si el contenido ha cambiado (construir ya lo hace)
 $PY scripts/catalogo.py verificar <carpeta|URL>   # un catálogo publicado, como lo comprueba la app
 $PY scripts/vigia.py revisar                  # lo que hace el vigía, en local (toca catalogo/: revisar con git diff)

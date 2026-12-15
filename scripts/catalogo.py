@@ -5,6 +5,7 @@ Uso:
   catalogo.py construir <SIGLA>|todo [--sin-red]   rehace catalogo/ desde las fuentes oficiales (y su versión)
   catalogo.py comprobar [--red]                    esquemas, horas, RA, fuentes, huellas y versión (--red: enlaces)
   catalogo.py comparar <programación.docx>…        RA y criterios de una programación frente al catálogo
+  catalogo.py vigiladas                            solo vigiladas.yaml: las normas que cita el PCCF (ADR-054)
   catalogo.py version                              versión nueva en catalogo/version.yaml si el contenido ha cambiado
   catalogo.py publicar <carpeta>                   paquete e indice.json firmados (catalogo.yml; clave en CATALOGO_CLAVE)
   catalogo.py verificar <carpeta|URL>              comprueba un catálogo publicado con la clave pública de la app
@@ -115,6 +116,17 @@ DOCUMENTOS_DOGV = {
     "DOGV-C-2019-4442": {"url": "https://dogv.gva.es/datos/2019/05/03/pdf/2019_4442.pdf",
                          "enlace": "https://dogv.gva.es/es/eli/es-vc/o/2019/04/30/20/dof/spa/html", "publicado": "2019-05-03"},
 }
+
+# Normas que cita el PCCF y no las programaciones (ADR-054): van a `vigiladas.yaml`, solo para el vigía. Ese archivo no
+# entra en el paquete publicado ni en la app: no salen en la normativa ni en «Cambios en el currículo».
+VIGILADAS_BOE = ("BOE-A-1995-24292",)   # Ley 31/1995, de prevención de riesgos laborales
+VIGILADAS_DOGV = {cve: {"url": url, "enlace": url, "publicado": publicado} for cve, url, publicado in (
+    # Decreto 104/2018 (equidad e inclusión) · Decreto 72/2021 (orientación) · Resolución de 23-12-2021 (NEAE) · Orden
+    # 10/2023 (orientación). Sin CVE: el identificador es su código de inserción, como en la Orden 20/2019
+    ("DOGV-C-2018-7822", "https://dogv.gva.es/datos/2018/08/07/pdf/2018_7822.pdf", "2018-08-07"),
+    ("DOGV-C-2021-6157", "https://dogv.gva.es/datos/2021/06/03/pdf/2021_6157.pdf", "2021-06-03"),
+    ("DOGV-C-2021-13042", "https://dogv.gva.es/datos/2021/12/29/pdf/2021_13042.pdf", "2021-12-29"),
+    ("DOGV-C-2023-5709", "https://dogv.gva.es/datos/2023/05/30/pdf/2023_5709.pdf", "2023-05-30"))}
 
 # Erratas del BOE que el documento corrige (CarlosFB, 2026-10-17: el catálogo guarda el texto literal y la corrección,
 # y el documento sale corregido, como las programaciones de 0517 y 0524). Clave: (módulo, RA, letra del criterio o
@@ -689,7 +701,7 @@ class Ecp:
 # ---------------------------------------------------------------------------------------------------------------------
 class Dogv:
     def __init__(self, cve: str):
-        d = DOCUMENTOS_DOGV[cve]
+        d = DOCUMENTOS_DOGV.get(cve) or VIGILADAS_DOGV[cve]
         self.id, self.url, self.enlace, self.publicado = cve, d["url"], d["enlace"], d["publicado"]
         self.bytes = descargar(self.url, f"dogv/{cve}.pdf")
         pdf = _cache() / f"dogv/{cve}.pdf"
@@ -1485,10 +1497,35 @@ class Construccion:
         escribir_yaml(CATALOGO / "normativa.yaml", self.construir_normativa(ciclos))
         escribir_yaml(CATALOGO / "fuentes.yaml", {"formato": FORMATO, "fuentes": sorted(self.fuentes.values(),
                                                                                          key=lambda f: f["id"])})
+        construir_vigiladas()
         for a in self.avisos:
             print("  aviso:", a)
         v = actualizar_version()
         print(f"✓ versión del catálogo: {v}")
+
+
+def titulo_insercion(portada: str) -> str:
+    """Título en castellano de un PDF bilingüe del DOGV (hasta 2023): acaba en su código de inserción, «[2018/7822]»."""
+    m = re.search(r"((?:DECRETO|ORDEN|RESOLUCIÓN) [^\[\]]+\.)\s+\[\d{4}/\d+\]", limpio(portada))
+    if not m:
+        raise SystemExit("No encuentro el título en castellano en la primera página del PDF del DOGV")
+    return m.group(1)
+
+
+def construir_vigiladas(catalogo: Path = CATALOGO) -> None:
+    """`vigiladas.yaml` (ADR-054): las normas que solo cita el PCCF, con su huella. Se leen aparte de `Construccion`
+    para que no entren en `fuentes.yaml`, que sí se publica."""
+    normas = []
+    for ident in (*VIGILADAS_BOE, *VIGILADAS_DOGV):
+        boe = ident in VIGILADAS_BOE
+        d = Boe(ident) if boe else Dogv(ident)
+        normas.append({"id": ident, "ambito": "estatal" if boe else "autonomico",
+                       "titulo": es(d.titulo if boe else titulo_insercion(d.portada)), "fecha": d.publicado,
+                       "diario": "BOE" if boe else "DOGV",
+                       "enlace": f"https://www.boe.es/buscar/act.php?id={ident}" if boe else d.enlace,
+                       "huella": huella_bytes(d.bytes), "consultado": HOY})
+    normas.sort(key=lambda n: (n["fecha"], n["id"]))
+    escribir_yaml(catalogo / "vigiladas.yaml", {"formato": "vigiladas/1", "normas": normas})
 
 
 COMUNES_TIPOS = ("ingles", "empleabilidad", "digitalizacion", "sostenibilidad", "autonomico")
@@ -1797,8 +1834,17 @@ def comprobar(catalogo: Path = CATALOGO, red: bool = False, siglas: set[str] | N
     if fechas != sorted(fechas):
         errores.append("normativa.yaml: las normas no van por fecha creciente")
 
+    vigiladas = leer_yaml(catalogo / "vigiladas.yaml")   # no está en un catálogo publicado (ADR-054)
+    if vigiladas is not None:
+        validar(vigiladas, "catalogo_vigiladas", "vigiladas.yaml")
+        publicadas = set(fuentes) | {n["id"] for n in (normativa or {}).get("normas", [])}
+        for n in vigiladas.get("normas", []):
+            if n.get("id") in publicadas:
+                errores.append(f"vigiladas.yaml: {n['id']} ya está en el catálogo publicado")
+
     if red:
-        enlaces = {n["enlace"] for n in (normativa or {}).get("normas", [])} | {f["enlace"] for f in fuentes.values()}
+        enlaces = {n["enlace"] for n in (normativa or {}).get("normas", [])} | {f["enlace"] for f in fuentes.values()} \
+            | {n["enlace"] for n in (vigiladas or {}).get("normas", [])}
         for u in sorted(enlaces):
             esperar_turno()
             try:
@@ -1907,6 +1953,7 @@ def main() -> int:
     p = sub.add_parser("comparar")
     p.add_argument("docx", nargs="+", type=Path)
     sub.add_parser("version")
+    sub.add_parser("vigiladas")
     pu = sub.add_parser("publicar")
     pu.add_argument("salida", type=Path)
     ve = sub.add_parser("verificar")
@@ -1914,6 +1961,9 @@ def main() -> int:
     a = ap.parse_args()
     if a.orden == "version":
         print(f"Versión del catálogo: {actualizar_version()}")
+        return 0
+    if a.orden == "vigiladas":
+        construir_vigiladas()
         return 0
     if a.orden == "publicar":
         publicar(a.salida)

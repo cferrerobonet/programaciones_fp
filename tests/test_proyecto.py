@@ -32,6 +32,7 @@ def test_spec_empaqueta_plantilla_catalogo_esquemas_y_qtpdf():
     for dato in ('"src/programaciones/recursos"', '"src/programaciones/esquemas"', '"catalogo/ciclos"',
                  '"catalogo/modulos"', '"catalogo/normativa.yaml"', '"catalogo/version.yaml"'):
         assert dato in spec, dato
+    assert "vigiladas" not in spec, "las normas que solo cita el PCCF no van en la app (ADR-054)"
     assert "vigia.yaml" not in spec.split("datas = [")[1].split("]")[0].replace("vigia.yaml no va", "")
     assert '"PyQt6.QtPdf"' in spec and '"PyQt6.QtPdfWidgets"' in spec and '"cryptography"' in spec
     assert re.search(r"^cryptography==", leer("requirements.txt"), re.M), "la app verifica la firma del catálogo"
@@ -187,6 +188,7 @@ def test_flujos_del_vigia_y_del_catalogo():
     firmar = cat.split("- name: Firmar")[1].split("- name:")[0]
     assert "secrets.CATALOGO_CLAVE" in firmar and "scripts/catalogo.py publicar" in firmar
     assert "scripts/catalogo.py verificar" in cat and "catalogo-publicado" in cat and '"!catalogo/vigia.yaml"' in cat
+    assert '"!catalogo/vigiladas.yaml"' in cat, "las normas que solo cita el PCCF no publican nada (ADR-054)"
 
 
 def test_ningun_flujo_ni_script_aprueba_ni_fusiona_pr(tmp_path):

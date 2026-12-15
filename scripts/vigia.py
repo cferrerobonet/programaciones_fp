@@ -210,6 +210,11 @@ def huellas_descargadas() -> dict[str, str]:
     return out
 
 
+def _vigiladas(carpeta: Path) -> dict[str, dict]:
+    """Normas que solo cita el PCCF (`vigiladas.yaml`, ADR-054): se vigilan, pero no están en el catálogo publicado."""
+    return {n["id"]: n for n in (_yaml(carpeta / "vigiladas.yaml") or {}).get("normas", [])}
+
+
 def clasificar(antes: Path, despues: Path, nov) -> list[str]:
     """Lo que pide más cuidado en la revisión de CarlosFB, más allá de leer la diferencia (R2, R7, ADR-017)."""
     manual = []
@@ -219,6 +224,11 @@ def clasificar(antes: Path, despues: Path, nov) -> list[str]:
             manual.append(f"El PDF del DOGV {i} ha cambiado: los anexos del DOGV se revisan a mano (R2)")
     for i in sorted(set(fb) - set(fa)):
         manual.append(f"Fuente nueva en el catálogo: {i}")
+    va, vb = _vigiladas(antes), _vigiladas(despues)
+    for i in sorted(set(va) & set(vb)):
+        if va[i]["huella"] != vb[i]["huella"]:
+            manual.append(f"Norma que solo cita el PCCF, con el documento publicado distinto: [{vb[i]['titulo']['es']}]"
+                          f"({vb[i]['enlace']}) (no se publica ni la ve el profesorado)")
     for linea in nov.normas:
         if not linea.startswith("Texto publicado distinto"):
             manual.append(linea)
@@ -253,11 +263,13 @@ def novedades_externas(cat: Catalogo, estado: dict, dias: int, hoy: dt.date, ped
     manual, avisos = [], []
     nuevo = dict(estado)
     normativa = _yaml(cat.carpeta / "normativa.yaml") or {}
-    cons = consolidados(normativa, pedir)
+    vigiladas = _vigiladas(cat.carpeta)
+    cons = consolidados({"normas": [*normativa.get("normas", []), *vigiladas.values()]}, pedir)
     for i, v in sorted(cons.items()):
         antes = (estado.get("consolidados") or {}).get(i)
         if "consolidados" in estado and antes != v:
-            manual.append(f"Texto consolidado de {cat.norma(i).cita_corta} actualizado ({antes or '—'} → {v}): "
+            cita = vigiladas[i]["titulo"]["es"].rstrip(".") if i in vigiladas else cat.norma(i).cita_corta
+            manual.append(f"Texto consolidado de {cita} actualizado ({antes or '—'} → {v}): "
                           f"https://www.boe.es/buscar/act.php?id={i}")
     nuevo["consolidados"] = cons
     vistas = dict(estado.get("boe") or {})

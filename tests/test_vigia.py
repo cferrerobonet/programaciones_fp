@@ -220,6 +220,26 @@ def test_texto_consolidado_actualizado(repo):
     assert any("Texto consolidado" in x and "2030-01-10" in x for x in res.manual)
 
 
+def test_las_normas_que_solo_cita_el_pccf_se_vigilan_sin_publicar_nada(repo):
+    """ADR-054: la huella nueva de una y el texto consolidado de otra van a «Revisar a mano»; la versión no sube."""
+    carpeta, fuentes = repo
+    version = Catalogo(carpeta).version
+
+    def construir():
+        p = carpeta / "vigiladas.yaml"
+        v = yaml.safe_load(p.read_text(encoding="utf-8"))
+        next(n for n in v["normas"] if n["id"] == "DOGV-C-2018-7822")["huella"] = "sha256:" + "c" * 64
+        receta.escribir_yaml(p, v)
+        receta.actualizar_version(carpeta, HOY.isoformat())
+
+    fuentes.consolidado = "02/01/2030"
+    res, md = revisar(carpeta, fuentes, construir)
+    assert any("solo cita el PCCF" in x and "DECRETO 104/2018" in x for x in res.manual)
+    assert any("Texto consolidado de Ley 31/1995" in x and "2030-01-02" in x for x in res.manual)
+    assert "Sin cambios de normativa, RA, criterios ni horas." in md and not res.solo_texto
+    assert Catalogo(carpeta).version == version
+
+
 def test_si_una_fuente_no_responde_falla_y_no_toca_el_catalogo(repo):
     carpeta, fuentes = repo
     antes = {p.name: p.read_bytes() for p in (carpeta / "modulos").glob("*.yaml")}
