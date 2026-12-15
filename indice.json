@@ -2,14 +2,14 @@
  "datos": {
   "formato": "catalogo-indice/1",
   "formato_catalogo": "catalogo/4",
-  "version": "2026.12.07",
-  "fecha": "2026-12-07",
-  "publicado": "2026-12-08T16:44:51+00:00",
-  "archivo": "catalogo-2026.12.07.json.gz",
-  "sha256": "c6d9ceb167ba61743813fde800da872b1688507c2ff483b988299cd2106aaa1f",
-  "tamano": 313183,
-  "novedades": "### Normativa\n\n- Texto publicado distinto (huella nueva): [Ley Orgánica 2/2006, de 3 de mayo, de Educación](https://www.boe.es/buscar/doc.php?id=BOE-A-2006-7899)\n- Texto publicado distinto (huella nueva): [Ley Orgánica 3/2022, de 31 de marzo, de ordenación e integración de la Formación Profesional](https://www.boe.es/buscar/doc.php?id=BOE-A-2022-5139)\n- Texto publicado distinto (huella nueva): [Real Decreto 659/2023, de 18 de julio, por el que se desarrolla la ordenación del Sistema de Formación Profesional](https://www.boe.es/buscar/doc.php?id=BOE-A-2023-16889)",
-  "anterior": "2026.11.07",
+  "version": "2026.12.14",
+  "fecha": "2026-12-14",
+  "publicado": "2026-12-15T16:12:06+00:00",
+  "archivo": "catalogo-2026.12.14.json.gz",
+  "sha256": "43f8aa939ac76d318cfd096c4921cdf640e51489921d5f9f40704d090ad79cd7",
+  "tamano": 313184,
+  "novedades": "### Normativa\n\n- Texto publicado distinto (huella nueva): [Real Decreto 659/2023, de 18 de julio, por el que se desarrolla la ordenación del Sistema de Formación Profesional](https://www.boe.es/buscar/doc.php?id=BOE-A-2023-16889)",
+  "anterior": "2026.12.07",
   "versiones": {
    "2026.10.17": {
     "archivo": "catalogo-2026.10.17.json.gz",
@@ -60,9 +60,14 @@
     "archivo": "catalogo-2026.11.07.json.gz",
     "sha256": "522644623d5f7a96a70bf48848c16a9619cc2883145294286b9996bf4a0ec050",
     "fecha": "2026-11-07"
+   },
+   "2026.12.07": {
+    "archivo": "catalogo-2026.12.07.json.gz",
+    "sha256": "c6d9ceb167ba61743813fde800da872b1688507c2ff483b988299cd2106aaa1f",
+    "fecha": "2026-12-07"
    }
   }
  },
  "clave": "B9CFC5AE",
- "firma": "LoMk3XVnH9wwC0Uy/5uupJQmkN7GVzzLcCazCeuJfQWxof1zqI2QFfYcQEfAnAIF94zeCMaVYSzzjZxi61c2Ag=="
+ "firma": "J5UwNFs4x+UbtSn1nEzPRsI+7ZcUkMNyb3t4HKna2jTY45N+H+HW3xoD5rDDjCu0MCrCCehZxMeSkPMThhpVBQ=="
 }
