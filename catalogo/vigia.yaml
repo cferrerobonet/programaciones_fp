@@ -1,12 +1,12 @@
 # Lo que el vigía ya ha visto (scripts/vigia.py): normas consolidadas, disposiciones del BOE y citas de la Conselleria. No se edita a mano.
 formato: vigia/1
 consolidados:
-  BOE-A-1995-24292: 2026-04-09|vigente
   BOE-A-2006-7899: 2024-06-08|vigente
   BOE-A-2009-20651: 2023-07-22|vigente
   BOE-A-2022-4975: 2022-03-30|vigente
   BOE-A-2022-5139: 2024-06-08|vigente
   BOE-A-2023-16889: 2026-11-27|vigente
+  BOE-A-1995-24292: 2026-04-09|vigente
 boe:
   BOE-A-2026-21167:
     titulo: Orden EFD/1073/2026, de 5 de octubre, por la que se actualizan determinados estándares de competencias profesionales de las familias profesionales Agraria; Artes Gráficas; Artes y Artesanías; Energía y Agua; Edificación y Obra Civil; Fabricación Mecánica; Industrias Alimentarias; Madera, Mueble y Corcho; Química; Textil, Confección y Piel; y Vidrio y Cerámica recogidos en el Catálogo Nacional de Estándares de Competencias Profesionales.
